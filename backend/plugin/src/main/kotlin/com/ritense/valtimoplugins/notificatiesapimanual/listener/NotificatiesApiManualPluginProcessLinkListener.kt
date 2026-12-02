@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.notificatiesapimanual.listener
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import com.ritense.authorization.annotation.RunWithoutAuthorization
 import com.ritense.case.service.CaseDefinitionService
 import com.ritense.document.domain.impl.request.NewDocumentRequest
@@ -42,6 +40,8 @@ import org.operaton.bpm.model.bpmn.instance.MessageEventDefinition
 import org.springframework.context.event.EventListener
 import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.JsonNodeFactory
 
 /**
  * Copy of core's `NotificatiesApiNotificationProcessLinkListener` for this plugin's `receive-notificatie` links. Core's
@@ -243,7 +243,11 @@ open class NotificatiesApiManualPluginProcessLinkListener(
 
     private fun getMessageName(processLink: PluginProcessLink): String {
         val model = repositoryService.getBpmnModelInstance(processLink.processDefinitionId)
-        val element = model.getModelElementById<CatchEvent>(processLink.activityId)
+        val element =
+            model.getModelElementById<CatchEvent>(processLink.activityId)
+                ?: throw IllegalStateException(
+                    "No element '${processLink.activityId}' in process definition '${processLink.processDefinitionId}'",
+                )
         val messageEventDefinition =
             element.eventDefinitions
                 .filterIsInstance<MessageEventDefinition>()

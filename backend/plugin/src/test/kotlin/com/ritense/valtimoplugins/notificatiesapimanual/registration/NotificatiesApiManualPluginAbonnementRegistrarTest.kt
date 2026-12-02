@@ -44,6 +44,7 @@ import org.mockito.kotlin.any
 import org.mockito.kotlin.argThat
 import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.doAnswer
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
@@ -51,6 +52,7 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.whenever
 import org.springframework.transaction.PlatformTransactionManager
+import org.springframework.transaction.support.SimpleTransactionStatus
 import java.net.URI
 import java.util.Optional
 import java.util.UUID
@@ -81,7 +83,7 @@ class NotificatiesApiManualPluginAbonnementRegistrarTest {
                 linkRepository,
                 pluginService,
                 processLinkRepository,
-                mock<PlatformTransactionManager>(),
+                transactionManager(),
                 properties,
             )
 
@@ -544,13 +546,17 @@ class NotificatiesApiManualPluginAbonnementRegistrarTest {
         assertEquals(1, queue.size)
     }
 
+    // Spring 7 TransactionCallback rejects the null status a bare mock returns
+    private fun transactionManager(): PlatformTransactionManager =
+        mock { on { getTransaction(any()) } doReturn SimpleTransactionStatus() }
+
     private fun registrarWith(executor: java.util.concurrent.Executor) =
         NotificatiesApiManualPluginAbonnementRegistrar(
             client,
             linkRepository,
             pluginService,
             processLinkRepository,
-            mock<PlatformTransactionManager>(),
+            transactionManager(),
             properties,
             executor,
         )

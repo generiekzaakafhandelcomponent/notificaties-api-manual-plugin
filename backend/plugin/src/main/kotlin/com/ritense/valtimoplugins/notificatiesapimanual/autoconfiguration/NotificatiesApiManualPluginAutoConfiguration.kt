@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.notificatiesapimanual.autoconfiguration
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.case.service.CaseDefinitionService
 import com.ritense.notificatiesapi.autoconfigure.NotificatiesApiAutoConfiguration
 import com.ritense.notificatiesapi.client.NotificatiesApiClient
@@ -41,14 +40,15 @@ import org.operaton.bpm.engine.RepositoryService
 import org.operaton.bpm.engine.RuntimeService
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.boot.autoconfigure.AutoConfiguration
-import org.springframework.boot.autoconfigure.domain.EntityScan
 import org.springframework.boot.context.properties.EnableConfigurationProperties
+import org.springframework.boot.persistence.autoconfigure.EntityScan
 import org.springframework.context.annotation.Bean
 import org.springframework.core.annotation.Order
 import org.springframework.core.task.TaskExecutor
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor
 import org.springframework.transaction.PlatformTransactionManager
+import tools.jackson.databind.ObjectMapper
 
 /**
  * Every bean name starts with `notificatiesApiManualPlugin`: core #971 (13.52) already has beans named
@@ -94,7 +94,7 @@ class NotificatiesApiManualPluginAutoConfiguration {
     @Bean("notificatiesApiManualPluginRegistrationExecutor")
     fun notificatiesApiManualPluginRegistrationExecutor(): TaskExecutor =
         ThreadPoolTaskExecutor().apply {
-            threadNamePrefix = "notificaties-api-manual-plugin-abonnement-registration-"
+            setThreadNamePrefix("notificaties-api-manual-plugin-abonnement-registration-")
             corePoolSize = 1
             maxPoolSize = 1
             // Unbounded: cleanups after deleted configurations are not coalesced, and none may be rejected.
