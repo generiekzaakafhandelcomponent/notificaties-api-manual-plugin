@@ -1,5 +1,12 @@
 # Release notes
 
+## 2.0.0
+
+Requires Valtimo 13.57.0 or later. The plugin now runs on Spring Boot 4 and Jackson 3 and no longer works with
+earlier Valtimo versions.
+
+---
+
 ## 1.0.0
 
 For Valtimo 13.41.0 and later 13.x versions.
