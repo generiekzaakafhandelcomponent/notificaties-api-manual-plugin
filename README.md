@@ -13,7 +13,7 @@ changes nothing for the standard plugin.
 
 | Branch | Valtimo | Version |
 |--------|---------|---------|
-| `main` | 13.57.0 and later 13.x | `2.0.0` |
+| `main` | 13.58.0 and later 13.x | `2.0.0` |
 | `v12`  | 12.45.0 and later 12.x | `1.0.0-V12` |
 
 From Valtimo 13.52.0 the standard Notificaties API plugin has manual abonnement registration itself

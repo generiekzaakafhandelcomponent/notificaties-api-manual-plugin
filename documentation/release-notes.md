@@ -2,7 +2,7 @@
 
 ## 2.0.0
 
-Requires Valtimo 13.57.0 or later. The plugin now runs on Spring Boot 4 and Jackson 3 and no longer works with
+Requires Valtimo 13.58.0 or later. The plugin now runs on Spring Boot 4 and Jackson 3 and no longer works with
 earlier Valtimo versions.
 
 ---
