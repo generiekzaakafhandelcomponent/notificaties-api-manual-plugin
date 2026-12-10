@@ -1,7 +1,7 @@
 # 🔌 Notificaties API (manual abonnement)
 
 {% hint style="success" %}
-For Valtimo `13.41.0` and later 13.x versions. The Notificaties API (manual abonnement) is a ZGW plugin and can only be
+For Valtimo `13.58.0` and later 13.x versions. The Notificaties API (manual abonnement) is a ZGW plugin and can only be
 used in the GZAC edition. From Valtimo `13.52.0`, the standard Notificaties API plugin offers manual abonnement
 registration itself; see [Moving to the standard plugin](#moving-to-the-standard-plugin).
 {% endhint %}

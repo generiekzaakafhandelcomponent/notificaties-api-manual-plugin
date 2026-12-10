@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.notificatiesapimanual
 
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.notificatiesapi.NotificatiesApiAuthentication
 import com.ritense.notificatiesapi.client.NotificatiesApiClient
 import com.ritense.plugin.domain.PluginConfiguration
@@ -30,6 +29,7 @@ import com.ritense.valtimoplugins.notificatiesapimanual.domain.AbonnementRegistr
 import com.ritense.valtimoplugins.notificatiesapimanual.plugin.NotificatiesApiManualPlugin
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
+import tools.jackson.databind.node.ObjectNode
 import java.net.URI
 import java.util.UUID
 

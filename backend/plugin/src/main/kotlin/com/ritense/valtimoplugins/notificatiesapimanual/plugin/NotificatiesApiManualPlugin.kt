@@ -36,6 +36,7 @@ import com.ritense.processlink.domain.ActivityTypeWithEventName.INTERMEDIATE_THR
 import com.ritense.processlink.domain.ActivityTypeWithEventName.MESSAGE_START_EVENT_START
 import com.ritense.processlink.domain.ActivityTypeWithEventName.RECEIVE_TASK_END
 import com.ritense.processlink.domain.ActivityTypeWithEventName.SEND_TASK_START
+import com.ritense.valtimo.contract.json.textOrNull
 import com.ritense.valtimo.contract.validation.Url
 import com.ritense.valtimoplugins.notificatiesapimanual.domain.AbonnementRegistration
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -184,7 +185,7 @@ class NotificatiesApiManualPlugin(
         fun coreCallbackUrls(pluginService: PluginService): Set<String> =
             pluginService
                 .getPluginConfigurations(PluginConfigurationSearchParameters(pluginDefinitionKey = CORE_PLUGIN_KEY))
-                .mapNotNull { it.properties?.path(CALLBACK_URL_PROPERTY)?.textValue() }
+                .mapNotNull { it.properties?.path(CALLBACK_URL_PROPERTY)?.textOrNull() }
                 .map { normalize(it) }
                 .toSet()
 
@@ -200,10 +201,10 @@ class NotificatiesApiManualPlugin(
                     StoredRegistration(
                         id = configuration.id.id,
                         manual =
-                            properties?.path(ABONNEMENT_REGISTRATION_PROPERTY)?.textValue() ==
+                            properties?.path(ABONNEMENT_REGISTRATION_PROPERTY)?.textOrNull() ==
                                 AbonnementRegistration.MANUAL.value,
-                        callbackUrl = properties?.path(CALLBACK_URL_PROPERTY)?.textValue()?.let { normalize(it) },
-                        secret = properties?.path(AUTH_HEADER_PROPERTY)?.textValue(),
+                        callbackUrl = properties?.path(CALLBACK_URL_PROPERTY)?.textOrNull()?.let { normalize(it) },
+                        secret = properties?.path(AUTH_HEADER_PROPERTY)?.textOrNull(),
                     )
                 }
     }
