@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.notificatiesapimanual.listener
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.case.service.CaseDefinitionService
 import com.ritense.case_.domain.definition.CaseDefinition
 import com.ritense.notificatiesapi.event.NotificatiesApiNotificationReceivedEvent
@@ -51,6 +49,8 @@ import org.operaton.bpm.model.bpmn.BpmnModelInstance
 import org.operaton.bpm.model.bpmn.instance.CatchEvent
 import org.operaton.bpm.model.bpmn.instance.Message
 import org.operaton.bpm.model.bpmn.instance.MessageEventDefinition
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 import java.time.LocalDateTime
 
 class NotificatiesApiManualPluginProcessLinkListenerTest {
@@ -295,7 +295,7 @@ class NotificatiesApiManualPluginProcessLinkListenerTest {
     fun `should filter by kenmerken`() {
         val kenmerken = objectMapper.createObjectNode().put("bronorganisatie", "123456789")
         val properties = objectMapper.createObjectNode()
-        properties.set<ObjectNode>("kenmerken", kenmerken)
+        properties.set("kenmerken", kenmerken)
         val processLink =
             createProcessLink(
                 activityType = ActivityTypeWithEventName.RECEIVE_TASK_END,
@@ -315,7 +315,7 @@ class NotificatiesApiManualPluginProcessLinkListenerTest {
     fun `should match when filter kenmerken match event kenmerken`() {
         val kenmerken = objectMapper.createObjectNode().put("bronorganisatie", "123456789")
         val properties = objectMapper.createObjectNode()
-        properties.set<ObjectNode>("kenmerken", kenmerken)
+        properties.set("kenmerken", kenmerken)
         val processLink =
             createProcessLink(
                 activityType = ActivityTypeWithEventName.RECEIVE_TASK_END,

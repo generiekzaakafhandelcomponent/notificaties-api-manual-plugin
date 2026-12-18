@@ -10,7 +10,7 @@ Run the Gradle commands from the **project root** directory and the npm commands
 
 - Java 21
 - [Docker (Desktop)](https://www.docker.com/products/docker-desktop/)
-- Node.js 20 (nvm recommended)
+- Node.js 22 (nvm recommended)
 
 ### Start docker
 
@@ -34,7 +34,7 @@ By gradle script:
 
 ```shell
 cd frontend
-nvm use 20
+nvm use 22
 npm run clean
 npm install
 npm run build

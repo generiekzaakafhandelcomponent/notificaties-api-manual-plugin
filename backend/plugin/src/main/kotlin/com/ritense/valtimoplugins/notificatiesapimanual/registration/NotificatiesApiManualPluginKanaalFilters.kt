@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.notificatiesapimanual.registration
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.notificatiesapi.domain.Abonnement
 import com.ritense.notificatiesapi.listener.ReceiveNotificatieProperties
 import com.ritense.plugin.domain.PluginProcessLink
@@ -27,6 +26,7 @@ import com.ritense.valtimoplugins.notificatiesapimanual.plugin.NotificatiesApiMa
 import com.ritense.valtimoplugins.notificatiesapimanual.plugin.NotificatiesApiManualPlugin.Companion.PLUGIN_KEY
 import com.ritense.valtimoplugins.notificatiesapimanual.plugin.NotificatiesApiManualPlugin.Companion.RECEIVE_NOTIFICATIE_ACTION_KEY
 import com.ritense.valtimoplugins.notificatiesapimanual.plugin.NotificatiesApiManualPlugin.Companion.normalize
+import tools.jackson.databind.ObjectMapper
 import java.net.URI
 
 /**
